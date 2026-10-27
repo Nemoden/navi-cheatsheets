@@ -1,18 +1,21 @@
 % macos, spotlight, mdutil
 
-# show spotlight indexing status of a volume (macOS)
+# show spotlight indexing status of a volume
 sudo mdutil -s <volume>
 
-# turn spotlight indexing off for a volume (macOS)
+# turn spotlight indexing off for a volume
 sudo mdutil -i off <volume>
 
-# turn spotlight indexing back on for a volume (macOS)
+# turn spotlight indexing back on for a volume
 sudo mdutil -i on <volume>
 
-# disable spotlight searches on all volumes (macOS)
-sudo mdutil -a -d
+# turn spotlight indexing off for all volumes
+sudo mdutil -a -i off
 
-# turn spotlight indexing back on for all volumes (macOS)
+# turn spotlight indexing back on for all volumes
 sudo mdutil -a -i on
+
+# disable spotlight search (and with it indexing) on all volumes
+sudo mdutil -a -d
 
 $ volume: echo /; ls -d /Volumes/*
