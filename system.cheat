@@ -10,22 +10,3 @@ lsof -a -p <pid> -d cwd
 readlink /proc/<pid>/cwd
 
 $ pid: ps -eo pid=,pcpu=,comm= | sort -k2 -rn | awk '{p=$1; c=$2; $1=$2=""; sub(/^ +/, ""); print p"  "c"%  "$0}' --- --column 1
-
-% system, macos, spotlight, mdutil
-
-# show spotlight indexing status of a volume (macOS)
-sudo mdutil -s <volume>
-
-# turn spotlight indexing off for a volume (macOS)
-sudo mdutil -i off <volume>
-
-# turn spotlight indexing back on for a volume (macOS)
-sudo mdutil -i on <volume>
-
-# disable spotlight searches on all volumes (macOS)
-sudo mdutil -a -d
-
-# turn spotlight indexing back on for all volumes (macOS)
-sudo mdutil -a -i on
-
-$ volume: echo /; ls -d /Volumes/*
