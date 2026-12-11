@@ -6,4 +6,66 @@ sudo SYSTEMD_EDITOR=vi systemctl edit <service>
 # Set the system-wide default editor (Debian), used by systemctl edit under sudo
 sudo update-alternatives --config editor
 
+# Show the full unit: main file plus all drop-ins
+systemctl cat <service>
+
+# Show selected effective properties of a unit
+systemctl show <service> -p <property>
+
+# Remove all drop-ins and local overrides of a unit
+sudo systemctl revert <service>
+
+# Reload unit files after editing them by hand
+sudo systemctl daemon-reload
+
+# Show status and the last log lines of a unit
+systemctl status <service> --no-pager
+
+# Print only the state (active, inactive, failed)
+systemctl is-active <service>
+
+# Start, stop or restart a unit
+sudo systemctl <action> <service>
+
+# Enable at boot and start now
+sudo systemctl enable --now <service>
+
+# List units in the failed state
+systemctl list-units --failed
+
+# Clear the failed state of a unit
+sudo systemctl reset-failed <service>
+
+# Show what a unit pulls in and waits for
+systemctl list-dependencies <service>
+
+# Show the last N log lines of a unit
+sudo journalctl -u <service> -n <lines> --no-pager
+
+# Follow a unit's log live
+sudo journalctl -u <service> -f
+
+# Show a unit's log since a time (e.g. "1 hour ago", "today")
+sudo journalctl -u <service> --since "<since>" --no-pager
+
+# Show only errors and worse from the current boot
+sudo journalctl -p err -b --no-pager
+
+# Run systemctl --user for a nologin service user (gives a real login session)
+sudo machinectl shell <user>@ /bin/bash -lc 'systemctl --user <user-action> <user-service>'
+
+# Show a service user's user-unit log
+sudo machinectl shell <user>@ /bin/bash -lc 'journalctl --user -u <user-service> -n 30 --no-pager'
+
+# Keep a user's systemd user manager running without a login (linger)
+sudo loginctl enable-linger <user>
+
+# Show which users have linger on
+ls /var/lib/systemd/linger/
+
 $ service: systemctl list-unit-files --type=service --no-legend --- --column 1
+$ action: echo -e "start\nstop\nrestart\nreload"
+$ user-action: echo -e "status --no-pager\nrestart\nstop\nstart\nenable --now\ndisable --now"
+$ property: echo -e "Restart\nWants\nAfter\nEnvironment\nUser\nExecStart\nActiveEnterTimestamp\nNRestarts"
+$ lines: echo -e "30\n100\n500"
+$ user: awk -F: '$3 >= 100 && $3 < 1000 {print $1}' /etc/passwd
