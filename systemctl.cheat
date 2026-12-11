@@ -1,0 +1,9 @@
+% systemctl, systemd
+
+# Edit a unit's drop-in override in vi (sudo resets EDITOR, so pass SYSTEMD_EDITOR)
+sudo SYSTEMD_EDITOR=vi systemctl edit <service>
+
+# Set the system-wide default editor (Debian), used by systemctl edit under sudo
+sudo update-alternatives --config editor
+
+$ service: systemctl list-unit-files --type=service --no-legend --- --column 1
